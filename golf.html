@@ -143,8 +143,8 @@
 
   @media (max-width:820px){
     .g-sec{ padding:56px 0; }
-    .g-hero{ padding:116px 0 52px; }
-    .g-hero__grid{ grid-template-columns:1fr; gap:36px; }
+    .g-hero{ padding:116px 0 0; }   /* the next section's 56px top padding is the space below the photo */
+    .g-hero__grid{ grid-template-columns:1fr; gap:63px; }  /* 56 + the label's line spacing, so both gaps look equal */
     .g-hero__by{ display:flex; align-items:center; gap:16px; }
     .g-hero__by img{ flex:none; width:96px; height:120px; border-radius:14px; }
     .g-hero__by p{ margin-top:0; }
@@ -158,7 +158,7 @@
   /* ---------- phones ---------- */
   @media (max-width:767px){
     .g-wrap{ padding-left:max(24px, env(safe-area-inset-left)); padding-right:max(24px, env(safe-area-inset-right)); }
-    .g-hero{ padding:113px 0 48px; }            /* nav is 96px; 24px visible gap above the label */
+    .g-hero{ padding:113px 0 0; }            /* nav is 96px; 24px visible gap above the label */
     .g-hero h1{ margin-top:16px; font-size:38px; line-height:1.05; }
     .g-hero .g-accent{ text-decoration-thickness:3px; text-underline-offset:6px; }
     .g-hero__sub{ margin-top:16px; font-size:17px; line-height:1.4; }
