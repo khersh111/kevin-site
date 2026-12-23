@@ -7,13 +7,14 @@
       "source": "/blueprint-content",
       "destination": "/blueprint-info",
       "permanent": false
+    },
+    {
+      "source": "/golf/thanks",
+      "destination": "/golf",
+      "permanent": false
     }
   ],
   "rewrites": [
-    {
-      "source": "/golf/thanks",
-      "destination": "/golf-thanks"
-    },
     {
       "source": "/golf/first-tee-warm-up.pdf",
       "destination": "/downloads/golfers-warm-up.pdf"
