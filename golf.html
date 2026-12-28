@@ -136,7 +136,6 @@
                              border:3px solid var(--hair); border-top-color:var(--sky); animation:g-spin .9s linear infinite; }
   @keyframes g-spin{ to{ transform:rotate(360deg); } }
   .g-cal__alt{ margin-top:20px; font-size:15.5px; text-align:center; }
-  .g-cal__alt + .g-cal__alt{ margin-top:8px; }
   .g-cal__alt a{ color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 
   /* Fixed button, phones only. */
@@ -336,8 +335,6 @@ src="https://www.facebook.com/tr?id=908262508949068&ev=PageView&noscript=1"
       <p class="g-body">We’ll talk about your game and how your body feels on the course. If it’s a fit, I’ll walk you through how coaching works.</p>
       <div class="g-cal" id="g-cal"></div>
       <p class="g-cal__alt">None of these times work? Email me at <a href="mailto:kevin@khershberger.com?subject=Golf%20intro%20call">kevin@khershberger.com</a> with a few that do.</p>
-      <!-- CALENDLY_URL: change the link here only. The calendar above reads its address from this link. -->
-      <p class="g-cal__alt">Calendar not loading? <a id="g-cal-link" href="https://calendly.com/kevin-khershberger/golf-performance-intro-call" target="_blank" rel="noopener">Book on Calendly.</a></p>
     </div>
   </section>
 
@@ -399,9 +396,8 @@ src="https://www.facebook.com/tr?id=908262508949068&ev=PageView&noscript=1"
         });
       });
 
-      // ---- Calendly calendar. The address lives in one place: the #g-cal-link href above. ----
-      var link = document.getElementById('g-cal-link');
-      var calendlyUrl = link.href;
+      // ---- Calendly calendar. CALENDLY_URL: change the address here only. ----
+      var calendlyUrl = 'https://calendly.com/kevin-khershberger/golf-performance-intro-call';
       var embedUrl = new URL(calendlyUrl);
       embedUrl.searchParams.set('hide_event_type_details', '1');
       embedUrl.searchParams.set('hide_gdpr_banner', '1');
@@ -426,10 +422,6 @@ src="https://www.facebook.com/tr?id=908262508949068&ev=PageView&noscript=1"
       };
       widget.onerror = function () { cal.classList.remove('is-loading'); };
       document.body.appendChild(widget);
-      // The fallback link carries the same UTM values.
-      var direct = new URL(calendlyUrl);
-      Object.keys(utm).forEach(function (k) { direct.searchParams.set(k, utm[k]); });
-      link.href = direct.href;
 
       // ---- Completed booking: count it once. Nothing from Calendly's message is passed on. ----
       var booked = false;
