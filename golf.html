@@ -408,6 +408,11 @@ src="https://www.facebook.com/tr?id=908262508949068&ev=PageView&noscript=1"
       embedUrl.searchParams.set('primary_color', '2e9bd6');
       var cal = document.getElementById('g-cal');
       cal.classList.add('is-loading');
+      // Only pass the values we have: Calendly turns a missing one into the word "undefined".
+      var calUtm = {};
+      if (utm.utm_source) calUtm.utmSource = utm.utm_source;
+      if (utm.utm_medium) calUtm.utmMedium = utm.utm_medium;
+      if (utm.utm_campaign) calUtm.utmCampaign = utm.utm_campaign;
       var widget = document.createElement('script');
       widget.src = 'https://assets.calendly.com/assets/external/widget.js';
       widget.async = true;
@@ -416,7 +421,7 @@ src="https://www.facebook.com/tr?id=908262508949068&ev=PageView&noscript=1"
           url: embedUrl.href,
           parentElement: cal,
           resize: true,
-          utm: { utmSource: utm.utm_source, utmMedium: utm.utm_medium, utmCampaign: utm.utm_campaign }
+          utm: calUtm
         });
       };
       widget.onerror = function () { cal.classList.remove('is-loading'); };
